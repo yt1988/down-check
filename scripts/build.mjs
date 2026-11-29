@@ -16,6 +16,7 @@ import { LANGS, SITE, REPO } from "../src/config.mjs";
 import { CATS, SERVICES, byCat } from "../src/services.mjs";
 import { STATUS } from "../src/status-sources.mjs";
 import { RUNTIME } from "../src/runtime-keys.mjs";
+import { PLACES } from "../src/model.mjs";
 
 const pub = new URL("../public/", import.meta.url), src = new URL("../src/", import.meta.url), stat = new URL("../static/", import.meta.url);
 const t0 = Date.now();
@@ -347,9 +348,13 @@ ${urls.map(u => `<url><loc>${esc(u)}</loc></url>`).join("\n")}
   await writeFile(new URL("sitemap.xml", pub), sitemap);
   await writeFile(new URL("robots.txt", pub), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   const en = I.en;
+  // One list of our machines, from PLACES and the English names the page already uses: this file is prose, so nothing
+  // in the page checks would notice a hand-typed "Tokyo and Shanghai" here.
+  const places = PLACES.map(p => en["loc_" + p]);
+  const placeList = places.slice(0, -1).join(", ") + " and " + places[places.length - 1];
   await writeFile(new URL("llms.txt", pub), `# ${en.app_name} · 1ms.dog
 
-> Live status of ${SERVICES.length} services people search for during an outage. Our probes in Tokyo and Shanghai
+> Live status of ${SERVICES.length} services people search for during an outage. Our probes in ${placeList}
 > request each service every 10 minutes; each page shows the current state, the last 24 hours as a strip, the last
 > 7 days of interruptions, and a link to the service's own official status page. A 403, 429 or challenge page is
 > shown as unconfirmed, not down; missing or stale data (over 20 minutes) is shown as cannot judge. No visitor data
