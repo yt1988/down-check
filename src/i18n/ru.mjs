@@ -4,6 +4,7 @@ export default {
   app_name: "Сайт недоступен?",
   lang_label: "Язык", a_lang: "Язык", a_theme: "Тема", a_help: "Справка", a_close: "Закрыть", a_prev: "Назад", a_next: "Вперёд", a_crumbs: "Навигационная цепочка",
   th_system: "Как в системе", th_light: "Светлая тема", th_dark: "Тёмная тема", just_now: "только что", na: "—", retry: "Ещё раз", loading: "Читаем…",
+  ago_minute: "{n} мин назад", ago_hour: "{n} ч назад", ago_day: "{n} дн назад", unit_minute: "{n} мин", unit_hour: "{n} ч", unit_day: "{n} дн",
   sep: ", ",
   places_sep: " и ",
 

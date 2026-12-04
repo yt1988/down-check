@@ -4,6 +4,7 @@ export default {
   app_name: "掛了嗎？",
   lang_label: "語言", a_lang: "語言", a_theme: "主題", a_help: "說明", a_close: "關閉", a_prev: "上一則", a_next: "下一則", a_crumbs: "目前位置",
   th_system: "跟隨系統", th_light: "淺色", th_dark: "深色", just_now: "剛剛", na: "—", retry: "重試", loading: "讀取中…",
+  ago_minute: "{n} 分鐘前", ago_hour: "{n} 小時前", ago_day: "{n} 天前", unit_minute: "{n} 分鐘", unit_hour: "{n} 小時", unit_day: "{n} 天",
   sep: "、",
   places_sep: "、",
 

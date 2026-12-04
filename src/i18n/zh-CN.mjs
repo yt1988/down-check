@@ -4,6 +4,7 @@ export default {
   app_name: "挂了吗？",
   lang_label: "语言", a_lang: "语言", a_theme: "主题", a_help: "帮助", a_close: "关闭", a_prev: "上一条", a_next: "下一条", a_crumbs: "当前位置",
   th_system: "跟随系统", th_light: "浅色", th_dark: "深色", just_now: "刚刚", na: "—", retry: "重试", loading: "读取中…",
+  ago_minute: "{n} 分钟前", ago_hour: "{n} 小时前", ago_day: "{n} 天前", unit_minute: "{n} 分钟", unit_hour: "{n} 小时", unit_day: "{n} 天",
   sep: "、",
   places_sep: "、",
 

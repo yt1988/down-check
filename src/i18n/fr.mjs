@@ -4,6 +4,7 @@ export default {
   app_name: "C'est en panne ?",
   lang_label: "Langue", a_lang: "Langue", a_theme: "Thème", a_help: "Aide", a_close: "Fermer", a_prev: "Précédent", a_next: "Suivant", a_crumbs: "Fil d’Ariane",
   th_system: "Thème du système", th_light: "Thème clair", th_dark: "Thème sombre", just_now: "à l'instant", na: "—", retry: "Réessayer", loading: "Lecture…",
+  ago_minute: "il y a {n} min", ago_hour: "il y a {n} h", ago_day: "il y a {n} j", unit_minute: "{n} min", unit_hour: "{n} h", unit_day: "{n} j",
   sep: ", ",
   places_sep: " et ",
 

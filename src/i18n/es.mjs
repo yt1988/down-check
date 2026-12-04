@@ -4,6 +4,7 @@ export default {
   app_name: "¿Está caído?",
   lang_label: "Idioma", a_lang: "Idioma", a_theme: "Tema", a_help: "Ayuda", a_close: "Cerrar", a_prev: "Anterior", a_next: "Siguiente", a_crumbs: "Ruta de navegación",
   th_system: "Tema del sistema", th_light: "Tema claro", th_dark: "Tema oscuro", just_now: "ahora mismo", na: "—", retry: "Reintentar", loading: "Leyendo…",
+  ago_minute: "hace {n} min", ago_hour: "hace {n} h", ago_day: "hace {n} d", unit_minute: "{n} min", unit_hour: "{n} h", unit_day: "{n} d",
   sep: ", ",
   places_sep: " y ",
 

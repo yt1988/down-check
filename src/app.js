@@ -3,14 +3,16 @@
 // verdict stays "cannot judge".
 import { verdict, summary, STATE, stateClass, duration, errKey } from "./model.mjs";
 import { SERVICES, byId, byCat } from "./services.mjs";
+import { agoFormatter, unitFormatter } from "./ago.mjs";
 
 const D = JSON.parse(document.getElementById("data").textContent);
 const L = window.L || {}, LANG = window.LANG || D.lang || "en";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const t = (k, v) => { let s = L[k] ?? k; if (v) for (const x in v) s = s.split("{" + x + "}").join(v[x]); return s; };
 
-const rtf = new Intl.RelativeTimeFormat(LANG, { numeric: "auto" });
-const rtfShort = new Intl.RelativeTimeFormat(LANG, { numeric: "auto", style: "short" });
+// Both are guarded: a top-level `new Intl.RelativeTimeFormat` killed the page on Safari 12–13 and Chrome 70.
+const relTime = agoFormatter(LANG, L);
+const unitText = unitFormatter(LANG, L);
 const dtf = new Intl.DateTimeFormat(LANG, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
 const time = at => at ? dtf.format(new Date(at)) : L.na;
 const agoIn = (at, f) => {
@@ -21,12 +23,13 @@ const agoIn = (at, f) => {
   const h = Math.round(m / 60);
   return h < 48 ? f.format(-h, "hour") : f.format(-Math.round(h / 24), "day");
 };
-const ago = at => agoIn(at, rtf), agoShort = at => agoIn(at, rtfShort);
+const ago = at => agoIn(at, relTime);
 const pct = v => v == null ? L.na : (v >= 99.95 ? "100" : v.toFixed(1)) + "%";
-const durTxt = d => d ? new Intl.NumberFormat(LANG, { style: "unit", unit: d.unit, unitDisplay: "long" }).format(d.n) : L.na;
+const durTxt = d => d ? unitText(d.n, d.unit) : L.na;
+const num = n => { try { return new Intl.NumberFormat(LANG).format(n); } catch { return String(n); } };
 const label = state => state === STATE.OK ? (L.st_online || "ok") : (L["st_" + state] ?? state);
 const cls = state => stateClass(state);
-// "Los Angeles, Tokyo and Shanghai", not a comma list: the sentence reads "From {places}, X is not answering"
+// "Los Angeles, Nuremberg, Tokyo and Shanghai", not a comma list: the sentence reads "From {places}, X is not answering"
 const places = v => (v.places || []).map(p => L["loc_" + p] || p).join(L.places_sep || L.sep || ", ");
 // The places that got no answer, when at least one did: only then is "online" worth qualifying. A place that was
 // refused or challenged is a different fact ("unconfirmed"), already on its own row, so it is not in this sentence.
@@ -353,7 +356,7 @@ function svcView(data, failed, now) {
   if ($("#up24")) $("#up24").textContent = pct(v.up24);
   if ($("#kUp24")) $("#kUp24").textContent = pct(v.up24);
   if ($("#kUp7")) $("#kUp7").textContent = pct(v.up7);
-  if ($("#kInc")) $("#kInc").textContent = failed ? L.na : new Intl.NumberFormat(LANG).format(v.out.length);
+  if ($("#kInc")) $("#kInc").textContent = failed ? L.na : num(v.out.length);
   paintBar($("#bar24"), v.h24, v);
 
   // Red on a place row only when every place failed; then the rows and the banner agree that nobody reached it.

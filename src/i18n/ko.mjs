@@ -4,6 +4,7 @@ export default {
   app_name: "다운됐나요?",
   lang_label: "언어", a_lang: "언어", a_theme: "테마", a_help: "도움말", a_close: "닫기", a_prev: "이전", a_next: "다음", a_crumbs: "현재 위치",
   th_system: "시스템 설정", th_light: "라이트", th_dark: "다크", just_now: "방금", na: "—", retry: "다시 시도", loading: "읽는 중…",
+  ago_minute: "{n}분 전", ago_hour: "{n}시간 전", ago_day: "{n}일 전", unit_minute: "{n}분", unit_hour: "{n}시간", unit_day: "{n}일",
   sep: " · ",
   places_sep: "·",
 

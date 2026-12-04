@@ -4,6 +4,7 @@ export default {
   app_name: "Está fora do ar?",
   lang_label: "Idioma", a_lang: "Idioma", a_theme: "Tema", a_help: "Ajuda", a_close: "Fechar", a_prev: "Anterior", a_next: "Próximo", a_crumbs: "Trilha de navegação",
   th_system: "Tema do sistema", th_light: "Tema claro", th_dark: "Tema escuro", just_now: "agora mesmo", na: "—", retry: "Tentar de novo", loading: "Lendo…",
+  ago_minute: "há {n} min", ago_hour: "há {n} h", ago_day: "há {n} d", unit_minute: "{n} min", unit_hour: "{n} h", unit_day: "{n} d",
   sep: ", ",
   places_sep: " e ",
 

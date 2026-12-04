@@ -4,6 +4,7 @@ export default {
   app_name: "ダウンしてる？",
   lang_label: "言語", a_lang: "言語", a_theme: "テーマ", a_help: "ヘルプ", a_close: "閉じる", a_prev: "前へ", a_next: "次へ", a_crumbs: "パンくずリスト",
   th_system: "システムに合わせる", th_light: "ライト", th_dark: "ダーク", just_now: "たった今", na: "—", retry: "もう一度", loading: "読み込み中…",
+  ago_minute: "{n} 分前", ago_hour: "{n} 時間前", ago_day: "{n} 日前", unit_minute: "{n} 分", unit_hour: "{n} 時間", unit_day: "{n} 日",
   sep: "、",
   places_sep: "・",
 

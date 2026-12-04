@@ -4,6 +4,7 @@ export default {
   app_name: "Ist es down?",
   lang_label: "Sprache", a_lang: "Sprache", a_theme: "Design", a_help: "Hilfe", a_close: "Schließen", a_prev: "Zurück", a_next: "Weiter", a_crumbs: "Brotkrümelpfad",
   th_system: "Systemdesign", th_light: "Helles Design", th_dark: "Dunkles Design", just_now: "gerade eben", na: "—", retry: "Noch einmal", loading: "Wird gelesen…",
+  ago_minute: "vor {n} Min.", ago_hour: "vor {n} Std.", ago_day: "vor {n} Tg.", unit_minute: "{n} Min.", unit_hour: "{n} Std.", unit_day: "{n} Tg.",
   sep: ", ",
   places_sep: " und ",
 

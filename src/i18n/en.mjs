@@ -4,6 +4,7 @@ export default {
   app_name: "Is It Down?",
   lang_label: "Language", a_lang: "Language", a_theme: "Theme", a_help: "Help", a_close: "Close", a_prev: "Previous", a_next: "Next", a_crumbs: "Breadcrumb",
   th_system: "System theme", th_light: "Light theme", th_dark: "Dark theme", just_now: "just now", na: "—", retry: "Try again", loading: "Reading…",
+  ago_minute: "{n} min ago", ago_hour: "{n} h ago", ago_day: "{n} d ago", unit_minute: "{n} min", unit_hour: "{n} h", unit_day: "{n} d",
   sep: ", ",
   places_sep: " and ",
 
